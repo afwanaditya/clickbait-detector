@@ -1,0 +1,42 @@
+===== 1. DATA =====
+Ukuran data: (15000, 3) | data kosong: 0
+label
+non-clickbait    8710
+clickbait        6290
+
+===== 2. PRA-PEMROSESAN =====
+Dibuang: 43 baris (judul kembar atau labelnya bertentangan)
+Sisa data: 14957
+
+===== 3. PEMBAGIAN DATA =====
+Data latih: 11965 | data uji: 2992
+
+===== 4. PERBANDINGAN MODEL (5-fold cross-validation, data latih) =====
+                      Model  Akurasi  F1 makro  Simpangan F1
+        Logistic Regression    0.794     0.780         0.010
+                        SVM    0.785     0.775         0.009
+                Naive Bayes    0.765     0.750         0.011
+Baseline (tebak satu kelas)    0.580     0.367         0.000
+Model terpilih: Logistic Regression
+
+===== 5. EVALUASI AKHIR (data uji) =====
+Akurasi baseline: 0.581
+Akurasi model   : 0.802
+F1 makro model  : 0.788
+
+Confusion matrix (baris = aktual, kolom = prediksi):
+               non-clickbait  clickbait
+non-clickbait           1583        154
+clickbait                439        816
+
+               precision    recall  f1-score   support
+
+non-clickbait      0.783     0.911     0.842      1737
+    clickbait      0.841     0.650     0.733      1255
+
+     accuracy                          0.802      2992
+    macro avg      0.812     0.781     0.788      2992
+ weighted avg      0.807     0.802     0.797      2992
+
+Kata paling condong ke clickbait    : ini, ?, !, begini, cara, alasan, yang, viral, cerita, tips
+Kata paling condong ke non-clickbait: sinopsis, hari ini, as, asap, episode, 1, sinopsis drama, dorong, kembangkan, habibie
